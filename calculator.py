@@ -17,3 +17,10 @@ def divide(a, b):
     if b == 0:
         raise ValueError("Cannot divide by zero")
     return a / b
+
+def power(base, exponent):
+    return base ** exponent
+
+
+def average(numbers):
+    return sum(numbers) / len(numbers)
