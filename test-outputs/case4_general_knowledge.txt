@@ -1,0 +1,42 @@
+=== case4_general_knowledge: Out-of-domain general query (MCP bypassed) ===
+query    : What is the capital of Bangladesh?
+expected : {"decision": "final_answer", "mcp_tool_calls": 0}
+command  : C:\Users\AMIN\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe C:\Users\AMIN\orca\projects\mcp-server\agent_host.py What is the capital of Bangladesh? --debug
+exit code: 0   wall time: 1.37s
+
+--- stderr: step-by-step routing trace ---
+[trace   0.00s] query   : What is the capital of Bangladesh?
+[trace   0.00s] model   : qwen4-35b-a3b-gsq-rco-iq3_xxs @ http://127.0.0.1:47831/v1
+[trace   0.02s] step 1 : tool catalog loaded from cache (4 tools); MCP server NOT started
+[trace   0.02s] step 2 : routing LLM call (attempt 1) ...
+[trace   0.44s] step 2 : responded in 0.42s; tokens={'prompt_tokens': 785, 'completion_tokens': 30, 'total_tokens': 815}
+[trace   0.44s] step 3 : decision = {"decision": "final_answer", "answer": "The capital of Bangladesh is Dhaka."}
+[trace   0.44s] step 4 : route=llm_only — MCP bypassed: 0 tool calls, no DB data entered the LLM context
+[trace   0.44s] final  : status=ok decision=final_answer action_allowed=True route=llm_only mcp_tool_calls=0 total_latency=0.44s
+
+--- stdout: structured JSON envelope ---
+{
+  "status": "ok",
+  "decision": "final_answer",
+  "action_allowed": true,
+  "route": "llm_only",
+  "tool": null,
+  "tool_result": null,
+  "answer": "The capital of Bangladesh is Dhaka.",
+  "reason": null,
+  "meta": {
+    "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+    "base_url": "http://127.0.0.1:47831/v1",
+    "mcp_server": "mcp_server.py",
+    "mcp_server_started": false,
+    "mcp_tool_calls": 0,
+    "tokens": {
+      "routing": {
+        "prompt_tokens": 785,
+        "completion_tokens": 30,
+        "total_tokens": 815
+      }
+    },
+    "latency_seconds": 0.44
+  }
+}

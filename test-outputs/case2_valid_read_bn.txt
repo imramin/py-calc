@@ -1,0 +1,67 @@
+=== case2_valid_read_bn: Valid read query (Bengali) ===
+query    : ভাই TXN-105-এর স্ট্যাটাস কী?
+expected : {"decision": "call_tool", "tool": "get_transaction_by_id", "action_allowed": true}
+command  : C:\Users\AMIN\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe C:\Users\AMIN\orca\projects\mcp-server\agent_host.py ভাই TXN-105-এর স্ট্যাটাস কী? --debug
+exit code: 0   wall time: 2.59s
+
+--- stderr: step-by-step routing trace ---
+[trace   0.00s] query   : ভাই TXN-105-এর স্ট্যাটাস কী?
+[trace   0.00s] model   : qwen4-35b-a3b-gsq-rco-iq3_xxs @ http://127.0.0.1:47831/v1
+[trace   0.02s] step 1 : tool catalog loaded from cache (4 tools); MCP server NOT started
+[trace   0.02s] step 2 : routing LLM call (attempt 1) ...
+[trace   0.48s] step 2 : responded in 0.46s; tokens={'prompt_tokens': 797, 'completion_tokens': 58, 'total_tokens': 855}
+[trace   0.48s] step 3 : decision = {"decision": "call_tool", "tool": "get_transaction_by_id", "arguments": {"transaction_id": "TXN-105"}}
+[trace   0.48s] step 4 : route=mcp — calling get_transaction_by_id({"transaction_id": "TXN-105"})
+[trace   1.09s] step 4 : tool result ok=True in 0.62s (209 chars, bounded)
+[trace   1.09s] step 5 : answer LLM call ...
+[trace   1.66s] step 5 : responded in 0.56s; tokens={'prompt_tokens': 267, 'completion_tokens': 101, 'total_tokens': 368}
+[trace   1.66s] final  : status=ok decision=call_tool action_allowed=True route=mcp mcp_tool_calls=1 total_latency=1.66s
+
+--- stdout: structured JSON envelope ---
+{
+  "status": "ok",
+  "decision": "call_tool",
+  "action_allowed": true,
+  "route": "mcp",
+  "tool": {
+    "name": "get_transaction_by_id",
+    "arguments": {
+      "transaction_id": "TXN-105"
+    }
+  },
+  "tool_result": {
+    "ok": true,
+    "data": {
+      "transaction_id": "TXN-105",
+      "type": "receive",
+      "from_user": "U-082",
+      "to_user": "U-106",
+      "amount_bdt": 23510.28,
+      "status": "success",
+      "timestamp": "2026-12-20T20:37:00",
+      "fee_bdt": 0.0
+    }
+  },
+  "answer": "TXN-105 স্ট্যাটাস হলো **সফল (success)** — U-082 থেকে U-106-এ ২৩,510.28 টাকা রিসিভ হয়েছে, ফি ০ টাকা। সময়: ২০ ডিসেম্বর ২০২৬, রাত ৮:৩৭।",
+  "reason": null,
+  "meta": {
+    "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+    "base_url": "http://127.0.0.1:47831/v1",
+    "mcp_server": "mcp_server.py",
+    "mcp_server_started": true,
+    "mcp_tool_calls": 1,
+    "tokens": {
+      "routing": {
+        "prompt_tokens": 797,
+        "completion_tokens": 58,
+        "total_tokens": 855
+      },
+      "answer": {
+        "prompt_tokens": 267,
+        "completion_tokens": 101,
+        "total_tokens": 368
+      }
+    },
+    "latency_seconds": 1.66
+  }
+}

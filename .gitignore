@@ -1,0 +1,7 @@
+# never commit secrets or local config
+.env
+
+# generated artifacts
+__pycache__/
+*.pyc
+.tool_cache.json

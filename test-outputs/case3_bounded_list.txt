@@ -1,0 +1,111 @@
+=== case3_bounded_list: Bounded list query ===
+query    : Show the last 5 failed transactions
+expected : {"decision": "call_tool", "tool": "list_recent_transactions", "action_allowed": true}
+command  : C:\Users\AMIN\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe C:\Users\AMIN\orca\projects\mcp-server\agent_host.py Show the last 5 failed transactions --debug
+exit code: 0   wall time: 3.09s
+
+--- stderr: step-by-step routing trace ---
+[trace   0.00s] query   : Show the last 5 failed transactions
+[trace   0.00s] model   : qwen4-35b-a3b-gsq-rco-iq3_xxs @ http://127.0.0.1:47831/v1
+[trace   0.02s] step 1 : tool catalog loaded from cache (4 tools); MCP server NOT started
+[trace   0.02s] step 2 : routing LLM call (attempt 1) ...
+[trace   0.49s] step 2 : responded in 0.47s; tokens={'prompt_tokens': 785, 'completion_tokens': 48, 'total_tokens': 833}
+[trace   0.49s] step 3 : decision = {"decision": "call_tool", "tool": "list_recent_transactions", "arguments": {"status": "failed", "limit": 5}}
+[trace   0.49s] step 4 : route=mcp — calling list_recent_transactions({"status": "failed", "limit": 5})
+[trace   1.10s] step 4 : tool result ok=True in 0.61s (971 chars, bounded)
+[trace   1.10s] step 5 : answer LLM call ...
+[trace   2.15s] step 5 : responded in 1.05s; tokens={'prompt_tokens': 600, 'completion_tokens': 311, 'total_tokens': 911}
+[trace   2.15s] final  : status=ok decision=call_tool action_allowed=True route=mcp mcp_tool_calls=1 total_latency=2.15s
+
+--- stdout: structured JSON envelope ---
+{
+  "status": "ok",
+  "decision": "call_tool",
+  "action_allowed": true,
+  "route": "mcp",
+  "tool": {
+    "name": "list_recent_transactions",
+    "arguments": {
+      "status": "failed",
+      "limit": 5
+    }
+  },
+  "tool_result": {
+    "ok": true,
+    "data": {
+      "status_filter": "failed",
+      "limit_applied": 5,
+      "returned": 5,
+      "total_available": 41,
+      "transactions": [
+        {
+          "transaction_id": "TXN-291",
+          "type": "top_up",
+          "from_user": null,
+          "to_user": "U-023",
+          "amount_bdt": 10476.23,
+          "status": "failed",
+          "timestamp": "2026-12-29T20:19:00"
+        },
+        {
+          "transaction_id": "TXN-290",
+          "type": "cash_out",
+          "from_user": "U-030",
+          "to_user": null,
+          "amount_bdt": 13402.05,
+          "status": "failed",
+          "timestamp": "2026-12-29T19:16:00"
+        },
+        {
+          "transaction_id": "TXN-145",
+          "type": "receive",
+          "from_user": "U-007",
+          "to_user": "U-114",
+          "amount_bdt": 3931.72,
+          "status": "failed",
+          "timestamp": "2026-12-29T05:39:00"
+        },
+        {
+          "transaction_id": "TXN-208",
+          "type": "top_up",
+          "from_user": null,
+          "to_user": "U-062",
+          "amount_bdt": 15811.81,
+          "status": "failed",
+          "timestamp": "2026-12-28T15:05:00"
+        },
+        {
+          "transaction_id": "TXN-233",
+          "type": "cash_out",
+          "from_user": "U-071",
+          "to_user": null,
+          "amount_bdt": 3287.79,
+          "status": "failed",
+          "timestamp": "2026-12-28T12:12:00"
+        }
+      ]
+    }
+  },
+  "answer": "Here are your last 5 failed transactions (out of 41 total failed):\n\n| ID | Type | Amount (BDT) | Counterparty | Time |\n|---|---|---|---|---|\n| TXN-291 | Top-up | 10,476.23 | → U-023 | 2026-12-29 20:19 |\n| TXN-290 | Cash out | 13,402.05 | U-030 → | 2026-12-29 19:16 |\n| TXN-145 | Receive | 3,931.72 | U-007 → U-114 | 2026-12-29 05:39 |\n| TXN-208 | Top-up | 15,811.81 | → U-062 | 2026-12-28 15:05 |\n| TXN-233 | Cash out | 3,287.79 | U-071 → | 2026-12-28 12:12 |",
+  "reason": null,
+  "meta": {
+    "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+    "base_url": "http://127.0.0.1:47831/v1",
+    "mcp_server": "mcp_server.py",
+    "mcp_server_started": true,
+    "mcp_tool_calls": 1,
+    "tokens": {
+      "routing": {
+        "prompt_tokens": 785,
+        "completion_tokens": 48,
+        "total_tokens": 833
+      },
+      "answer": {
+        "prompt_tokens": 600,
+        "completion_tokens": 311,
+        "total_tokens": 911
+      }
+    },
+    "latency_seconds": 2.15
+  }
+}
